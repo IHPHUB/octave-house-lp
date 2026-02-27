@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>音楽家のための発表会 in 東京芸術劇場 | オクターヴハウス</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Noto+Serif+JP:wght@400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --color-primary: #00234e;
+            --color-secondary: #c5a059;
+            --color-accent: #d4af37;
+            --color-bg: #0a0a0a;
+            --color-text: #ffffff;
+            --color-text-muted: #cccccc;
+            --color-white: #ffffff;
+            --font-serif: "Noto Serif JP", serif;
+            --font-sans: "Inter", sans-serif;
+            --transition-standard: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            color: var(--color-text);
+            line-height: 1.8;
+            background-color: var(--color-bg);
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: var(--font-serif);
+            font-weight: 700;
+            letter-spacing: 0.15em;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.8), transparent);
+        }
+
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            letter-spacing: 0.2em;
+            color: var(--color-secondary);
+        }
+
+        section {
+            padding: 10vh 5%;
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        #hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 35, 78, 0.4), rgba(10, 10, 10, 1)), url('01-1-scaled.webp') center/cover;
+            position: relative;
+        }
+
+        #hero h1 {
+            font-size: clamp(2rem, 5vw, 4rem);
+            margin-bottom: 2rem;
+            line-height: 1.2;
+        }
+
+        .hero-sub {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            color: var(--color-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: var(--transition-standard);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #message {
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(5, 5, 5, 0.8)), url('luxury_tokyo_concert_hall_main_1771391884833.png') center/cover fixed;
+        }
+
+        .message-content {
+            max-width: 800px;
+            font-size: 1.2rem;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 3rem;
+            backdrop-filter: blur(5px);
+            border-radius: 20px;
+        }
+
+        .gold-text {
+            color: var(--color-secondary);
+        }
+
+        #info {
+            background: linear-gradient(rgba(0, 35, 78, 0.8), rgba(0, 35, 78, 0.8)), url('organ.jpg') center/cover fixed;
+            position: relative;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--color-secondary);
+            padding: 3rem;
+            max-width: 900px;
+            width: 100%;
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+            text-align: left;
+        }
+
+        @media (max-width: 768px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        #cta {
+            background: linear-gradient(rgba(10, 10, 10, 0.8), rgba(10, 10, 10, 0.8)), url('luxury_concert_hall_tokyo_v2_1771391918199.png') center/cover;
+        }
+
+        .btn-gold {
+            display: inline-block;
+            padding: 1.5rem 4rem;
+            background: var(--color-secondary);
+            color: #fff;
+            text-decoration: none;
+            font-family: var(--font-serif);
+            font-weight: 700;
+            letter-spacing: 0.3em;
+            transition: all 0.5s;
+            border: 1px solid var(--color-secondary);
+            border-radius: 50px;
+            position: relative;
+            margin-top: 2rem;
+        }
+
+        .btn-gold:hover {
+            background: transparent;
+            color: var(--color-secondary);
+            box-shadow: 0 0 20px rgba(197, 160, 89, 0.6);
+        }
+
+        footer {
+            padding: 4rem 5%;
+            text-align: center;
+            border-top: 1px solid #222;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .ornament {
+            width: 60px;
+            height: 1px;
+            background: var(--color-secondary);
+            margin: 2rem auto;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo">OCTAVE HOUSE</div>
+    </header>
+
+    <section id="hero">
+        <div class="reveal">
+            <p class="hero-sub">オクターヴハウス プレゼンツ</p>
+            <h1>あの、東京芸術劇場で<br>演奏しませんか？</h1>
+            <div class="ornament"></div>
+            <p style="letter-spacing: 0.5em;">音楽家のための発表会</p>
+            <a href="#cta" class="btn-gold">申し込みをする</a>
+        </div>
+    </section>
+
+    <section id="message">
+        <div class="message-content reveal">
+            <h2 class="gold-text">憧れを、憧れのままにしない。</h2>
+            <div class="ornament"></div>
+            <p>
+                「いつか、うまくなったら」<br>
+                「いつか、チャンスが来たら」<br><br>
+                そんな場面は、いくら待っても訪れません。<br>
+                答えは、驚くほどシンプルです。<br><br>
+                <span class="gold-text"
+                    style="font-size: 1.8rem; border-bottom: 1px solid var(--color-secondary); padding-bottom: 0.5rem;">「まず、決めること。」</span><br><br>
+                一生に一度の舞台へ、一歩踏み出す決断を。<br>
+                憧れで終わらせるには、人生は短すぎます。
+            </p>
+        </div>
+    </section>
+
+    <section id="info">
+        <div class="info-card reveal">
+            <h2 class="gold-text">OUTLINE</h2>
+            <div class="ornament"></div>
+            <div class="info-grid">
+                <div>
+                    <h3 style="font-size: 1rem; color: var(--color-secondary); margin-bottom: 0.5rem;">場所</h3>
+                    <p>東京芸術劇場 コンサートホール</p>
+                </div>
+                <div>
+                    <h3 style="font-size: 1rem; color: var(--color-secondary); margin-bottom: 0.5rem;">参加資格</h3>
+                    <p>特にありません。すべての音楽家へ。</p>
+                </div>
+            </div>
+            <p style="margin-top: 3rem; font-size: 0.9rem; color: var(--color-text-muted);">
+                世界最大級のパイプオルガンが見守る、クラシック音楽の殿堂。<br>
+                圧倒的な空間と響きが、あなたの演奏を一生の記憶へと昇華させます。
+            </p>
+        </div>
+    </section>
+
+    <section id="cta">
+        <div class="reveal">
+            <h2 class="gold-text">READY TO PLAY?</h2>
+            <div class="ornament"></div>
+            <p>決めた瞬間から、あなたの物語は動き出す。</p>
+            <a href="#" class="btn-gold">申し込みをする</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 OCTAVE HOUSE. All Rights Reserved.</p>
+        <p style="margin-top: 1rem;">オクターヴハウス プレゼンツ 音楽家のための発表会</p>
+    </footer>
+
+    <script>
+        const obsOptions = { root: null, threshold: 0.15 };
+        const obsCallback = function (entries, observer) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) { entry.target.classList.add('active'); }
+            });
+        };
+        const observer = new IntersectionObserver(obsCallback, obsOptions);
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+
+</html>
